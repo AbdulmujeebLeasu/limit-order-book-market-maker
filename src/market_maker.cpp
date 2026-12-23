@@ -118,12 +118,13 @@ QuoteDecision AvellanedaStoikovMaker::compute_quotes(const OrderBook& book,
     PriceTicks bid_t = floor_to_tick(res_price - half_spread);
     PriceTicks ask_t = ceil_to_tick(res_price + half_spread);
 
-    // Passive post-only guard: never cross the opposite touch on passive quotes
-    if (bid_t >= tob.best_ask) {
-        bid_t = tob.best_ask - config_.tick_size_ticks;
+    // Realistic passive maker discipline: join or rest behind the live market touch
+    // (prevents unmodeled inside-spread penny-jumping in historical Level 3 replay).
+    if (bid_t > tob.best_bid) {
+        bid_t = tob.best_bid;
     }
-    if (ask_t <= tob.best_bid) {
-        ask_t = tob.best_bid + config_.tick_size_ticks;
+    if (ask_t < tob.best_ask) {
+        ask_t = tob.best_ask;
     }
     if (ask_t <= bid_t) {
         ask_t = bid_t + config_.tick_size_ticks;
