@@ -527,6 +527,40 @@ bool OrderBook::seed_resting_order(OrderId order_id,
     return true;
 }
 
+size_t OrderBook::cancel_price_level(Side side, PriceTicks price_ticks) noexcept {
+    PriceLevel* level = nullptr;
+    if (in_ladder(price_ticks)) {
+        const size_t idx = price_to_index(price_ticks);
+        LadderSide& ladder = (side == Side::Bid) ? bid_ladder_ : ask_ladder_;
+        if (!ladder.levels[idx].empty()) {
+            level = &ladder.levels[idx];
+        }
+    } else if (side == Side::Bid) {
+        auto it = bid_overflow_.find(price_ticks);
+        if (it != bid_overflow_.end()) level = &it->second;
+    } else {
+        auto it = ask_overflow_.find(price_ticks);
+        if (it != ask_overflow_.end()) level = &it->second;
+    }
+
+    if (level == nullptr || level->empty()) {
+        return 0;
+    }
+
+    size_t removed = 0;
+    Order* curr = level->head;
+    while (curr != nullptr) {
+        Order* nxt = curr->next;
+        order_map_.erase(curr->order_id);
+        level->remove(curr);
+        allocator_.deallocate(curr);
+        ++removed;
+        curr = nxt;
+    }
+    on_level_emptied(side, level);
+    return removed;
+}
+
 TopOfBook OrderBook::top_of_book() const noexcept {
     TopOfBook tob{};
     if (const PriceLevel* b = find_best_level(Side::Bid); b != nullptr) {

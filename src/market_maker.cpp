@@ -461,8 +461,11 @@ BacktestResult run_lobster_backtest(const std::vector<LobsterMessage>& messages,
             }
         }
 
-        // 2. Apply exchange message to our C++20 matching engine
+        // 2. Apply exchange message to our C++20 matching engine and maintain L10 horizon
         replayer.apply_message(msg);
+        const size_t snap_depth =
+            std::max(snapshots[i].bids.size(), snapshots[i].asks.size());
+        replayer.sync_truncation_boundary(snapshots[i], snap_depth);
 
         // 3. Check if opposite best price swept cleanly through our live resting quote
         const TopOfBook tob = book.top_of_book();

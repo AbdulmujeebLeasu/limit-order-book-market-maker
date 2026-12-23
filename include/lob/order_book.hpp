@@ -81,6 +81,10 @@ public:
                             Qty qty,
                             Timestamp timestamp);
 
+    // Removes all resting orders at a specific price level (used when evicting levels
+    // pushed past a truncated market-data depth horizon such as LOBSTER L10).
+    size_t cancel_price_level(Side side, PriceTicks price_ticks) noexcept;
+
     // Queries
     [[nodiscard]] TopOfBook top_of_book() const noexcept;
     [[nodiscard]] PriceTicks best_bid() const noexcept;

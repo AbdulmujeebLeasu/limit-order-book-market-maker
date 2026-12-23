@@ -93,9 +93,15 @@ public:
     void apply_message(const LobsterMessage& msg,
                        std::vector<Trade>* trades_out = nullptr);
 
+    // Maintains the LOBSTER K-level truncation horizon (ranks 1..K-1 only; NEVER touches
+    // Top-of-Book rank 0): evicts orders pushed strictly beyond rank K (whose future cancels
+    // are omitted from LOBSTER *_message_K.csv) and seeds pre-market levels uncovered at rank 2..K.
+    void sync_truncation_boundary(const LobsterBookRow& ref_row, size_t max_levels);
+
     // Replays messages[1..N-1] and compares top-of-book against orderbook[1..N-1].
     ReplayVerificationStats replay_and_verify(const std::vector<LobsterMessage>& messages,
-                                              const std::vector<LobsterBookRow>& snapshots);
+                                              const std::vector<LobsterBookRow>& snapshots,
+                                              size_t max_levels = 10);
 
     [[nodiscard]] size_t premarket_adjustments() const noexcept {
         return premarket_adjustments_;

@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
         lob::LobsterReplayer replayer(book);
 
         const auto t0 = std::chrono::steady_clock::now();
-        const auto stats = replayer.replay_and_verify(messages, snapshots);
+        const auto stats = replayer.replay_and_verify(messages, snapshots, levels);
         const auto t1 = std::chrono::steady_clock::now();
 
         const double elapsed_ms =

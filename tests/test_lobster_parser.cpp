@@ -81,7 +81,7 @@ TEST(LobsterReplayerTest, ExactTopOfBookVerificationAcrossAllEventTypes) {
     add_event("34200.006,3,1002,30,5850200,1",
               "5851000,300,5850000,100,9999999999,0,5849500,150");
 
-    const auto stats = replayer.replay_and_verify(msgs, snaps);
+    const auto stats = replayer.replay_and_verify(msgs, snaps, 2);
     EXPECT_EQ(stats.checked_snapshots, 5u);
     EXPECT_EQ(stats.tob_price_matches, 5u);
     EXPECT_EQ(stats.tob_exact_matches, 5u);

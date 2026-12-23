@@ -230,6 +230,8 @@ TEST(OrderBookTest, CancelHeadMiddleTailAndEmptyLevel) {
     EXPECT_EQ(book.best_bid(), 1499);
     EXPECT_EQ(book.best_bid_qty(), 50u);
     EXPECT_FALSE(book.cancel(3));  // double cancel rejected
+    EXPECT_EQ(book.cancel_price_level(Side::Bid, 1499), 1u);
+    EXPECT_EQ(book.best_bid(), kInvalidPrice);
     EXPECT_TRUE(book.validate_invariants());
 }
 

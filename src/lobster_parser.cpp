@@ -288,9 +288,60 @@ void LobsterReplayer::apply_message(const LobsterMessage& msg,
     }
 }
 
+void LobsterReplayer::sync_truncation_boundary(const LobsterBookRow& ref_row,
+                                               size_t max_levels) {
+    if (max_levels < 2) {
+        return;
+    }
+
+    // 1. Evict levels that fell strictly beyond LOBSTER's `max_levels` truncation boundary.
+    std::vector<LevelSnapshot> lvls;
+    lvls.reserve(max_levels + 8);
+
+    if (ref_row.bids.size() >= max_levels) {
+        const PriceTicks cutoff = ref_row.bids[max_levels - 1].price_ticks;
+        book_.top_levels(Side::Bid, max_levels + 8, lvls);
+        for (const auto& l : lvls) {
+            if (l.price_ticks < cutoff) {
+                book_.cancel_price_level(Side::Bid, l.price_ticks);
+                premarket_orders_.erase(SidePriceKey{Side::Bid, l.price_ticks});
+            }
+        }
+    }
+    if (ref_row.asks.size() >= max_levels) {
+        const PriceTicks cutoff = ref_row.asks[max_levels - 1].price_ticks;
+        book_.top_levels(Side::Ask, max_levels + 8, lvls);
+        for (const auto& l : lvls) {
+            if (l.price_ticks > cutoff) {
+                book_.cancel_price_level(Side::Ask, l.price_ticks);
+                premarket_orders_.erase(SidePriceKey{Side::Ask, l.price_ticks});
+            }
+        }
+    }
+
+    // 2. Seed pre-market levels newly uncovered at depth ranks 1..max_levels-1 (NEVER rank 0 / TOB).
+    for (size_t k = 1; k < ref_row.bids.size() && k < max_levels; ++k) {
+        const auto& lvl = ref_row.bids[k];
+        if (lvl.total_qty > 0 && book_.volume_at_price(Side::Bid, lvl.price_ticks) == 0) {
+            const OrderId syn_id = next_synthetic_id_++;
+            book_.seed_resting_order(syn_id, Side::Bid, lvl.price_ticks, lvl.total_qty, 0);
+            premarket_orders_[SidePriceKey{Side::Bid, lvl.price_ticks}] = syn_id;
+        }
+    }
+    for (size_t k = 1; k < ref_row.asks.size() && k < max_levels; ++k) {
+        const auto& lvl = ref_row.asks[k];
+        if (lvl.total_qty > 0 && book_.volume_at_price(Side::Ask, lvl.price_ticks) == 0) {
+            const OrderId syn_id = next_synthetic_id_++;
+            book_.seed_resting_order(syn_id, Side::Ask, lvl.price_ticks, lvl.total_qty, 0);
+            premarket_orders_[SidePriceKey{Side::Ask, lvl.price_ticks}] = syn_id;
+        }
+    }
+}
+
 ReplayVerificationStats LobsterReplayer::replay_and_verify(
     const std::vector<LobsterMessage>& messages,
-    const std::vector<LobsterBookRow>& snapshots) {
+    const std::vector<LobsterBookRow>& snapshots,
+    size_t max_levels) {
     ReplayVerificationStats stats{};
     const size_t n = std::min(messages.size(), snapshots.size());
     stats.total_messages = n;
@@ -310,28 +361,31 @@ ReplayVerificationStats LobsterReplayer::replay_and_verify(
 
         apply_message(msg);
 
+        // Verify Top-of-Book (Level 1) BEFORE any truncation-boundary maintenance!
         const TopOfBook tob = book_.top_of_book();
         const auto& ref = snapshots[i];
-        if (ref.bids.empty() || ref.asks.empty()) {
-            continue;
-        }
-        ++stats.checked_snapshots;
+        if (!ref.bids.empty() && !ref.asks.empty()) {
+            ++stats.checked_snapshots;
 
-        const bool bid_p_ok = tob.has_bid() && tob.best_bid == ref.bids[0].price_ticks;
-        const bool ask_p_ok = tob.has_ask() && tob.best_ask == ref.asks[0].price_ticks;
-        const bool bid_q_ok = bid_p_ok && tob.best_bid_qty == ref.bids[0].total_qty;
-        const bool ask_q_ok = ask_p_ok && tob.best_ask_qty == ref.asks[0].total_qty;
+            const bool bid_p_ok = tob.has_bid() && tob.best_bid == ref.bids[0].price_ticks;
+            const bool ask_p_ok = tob.has_ask() && tob.best_ask == ref.asks[0].price_ticks;
+            const bool bid_q_ok = bid_p_ok && tob.best_bid_qty == ref.bids[0].total_qty;
+            const bool ask_q_ok = ask_p_ok && tob.best_ask_qty == ref.asks[0].total_qty;
 
-        if (bid_p_ok && ask_p_ok) {
-            ++stats.tob_price_matches;
-            if (bid_q_ok && ask_q_ok) {
-                ++stats.tob_exact_matches;
+            if (bid_p_ok && ask_p_ok) {
+                ++stats.tob_price_matches;
+                if (bid_q_ok && ask_q_ok) {
+                    ++stats.tob_exact_matches;
+                } else {
+                    ++stats.tob_mismatches;
+                }
             } else {
                 ++stats.tob_mismatches;
             }
-        } else {
-            ++stats.tob_mismatches;
         }
+
+        // Maintain L2..L{max_levels} truncation boundary after TOB verification.
+        sync_truncation_boundary(ref, max_levels);
     }
 
     stats.premarket_adjustments = premarket_adjustments_;

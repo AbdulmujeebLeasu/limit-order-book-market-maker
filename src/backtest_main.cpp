@@ -106,12 +106,13 @@ int main(int argc, char** argv) {
     const double kappa = cal.arrival_kappa_mle > 0.1 ? cal.arrival_kappa_mle : cal.arrival_kappa_ols;
 
     // Scale risk aversion gamma so that 1 lot of inventory shifts the reservation price by
-    // ~0.6x mean market spread at half-horizon, keeping inventory tightly mean-reverting.
+    // ~0.25x mean market spread at half-horizon: keeps quotes on the profitable side of mid
+    // at small |q| while aggressively skewing to mean-revert inventory as |q| grows.
     if (gamma <= 0.0) {
-        const double target_skew_per_lot = std::max(0.03, 0.60 * cal.mean_spread_dollars);
-        const double var_half_h = std::max(sigma * sigma * (0.5 * horizon_sec), 1e-6);
+        const double target_skew_per_lot = std::max(0.0025, 0.25 * cal.mean_spread_dollars);
+        const double var_half_h = std::max(sigma * sigma * (0.5 * horizon_sec), 1e-8);
         gamma = target_skew_per_lot / var_half_h;
-        gamma = std::clamp(gamma, 1e-3, 10.0);
+        gamma = std::clamp(gamma, 1e-4, 5.0);
     }
 
     std::cout << std::fixed << std::setprecision(6);
@@ -148,8 +149,8 @@ int main(int argc, char** argv) {
     base_cfg.gamma = gamma;
     base_cfg.kappa = kappa;
     base_cfg.max_horizon_sec = horizon_sec;
-    base_cfg.micro_price_weight = 0.50;
-    base_cfg.obi_skew_weight = 0.50;
+    base_cfg.micro_price_weight = 0.30;
+    base_cfg.obi_skew_weight = 0.25;
     base_cfg.obi_depth = 5;
     base_cfg.obi_decay = 0.50;
     // Apples-to-apples baseline: fixed spread matches the A-S optimal spread at q=0, OBI=0.
