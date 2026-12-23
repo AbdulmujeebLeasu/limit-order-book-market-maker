@@ -1,0 +1,77 @@
+name: Build, Test, Replay & Benchmark
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test-benchmark:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build & analysis dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++
+          python3 -m pip install --upgrade pip
+          python3 -m pip install numpy matplotlib scipy
+
+      - name: Configure & Build C++20 Engine (-O3 -march=native)
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+
+      - name: Run GoogleTest Unit Test Suite
+        run: |
+          ctest --test-dir build --output-on-failure -V
+
+      - name: Download Official LOBSTER L3 Sample Datasets (AAPL, AMZN, MSFT)
+        run: |
+          python3 scripts/download_lobster.py --symbols AAPL AMZN MSFT --out-dir data
+
+      - name: Phase 2 — Verify LOBSTER Level 3 Replay Against Reference Snapshots
+        run: |
+          mkdir -p results
+          ./build/lob_replay data/AAPL_2012-06-21_34200000_57600000_message_10.csv data/AAPL_2012-06-21_34200000_57600000_orderbook_10.csv 10 | tee results/replay_AAPL.txt
+          ./build/lob_replay data/AMZN_2012-06-21_34200000_57600000_message_10.csv data/AMZN_2012-06-21_34200000_57600000_orderbook_10.csv 10 | tee results/replay_AMZN.txt
+          ./build/lob_replay data/MSFT_2012-06-21_34200000_57600000_message_10.csv data/MSFT_2012-06-21_34200000_57600000_orderbook_10.csv 10 | tee results/replay_MSFT.txt
+
+      - name: Phase 2 — Run C++20 Latency Micro-Benchmark (-O3 -march=native)
+        run: |
+          ./build/lob_bench \
+            --synth-msgs 1000000 \
+            --lobster-msg data/AAPL_2012-06-21_34200000_57600000_message_10.csv \
+            --lobster-book data/AAPL_2012-06-21_34200000_57600000_orderbook_10.csv \
+            --symbol AAPL \
+            --levels 10 \
+            --out-json results/latency_benchmark.json | tee results/latency_benchmark.txt
+
+      - name: Phase 3 — Run Event-Driven Avellaneda-Stoikov + OBI Backtests
+        run: |
+          for SYM in AAPL AMZN MSFT; do
+            ./build/lob_backtest \
+              --msg data/${SYM}_2012-06-21_34200000_57600000_message_10.csv \
+              --book data/${SYM}_2012-06-21_34200000_57600000_orderbook_10.csv \
+              --symbol ${SYM} \
+              --levels 10 \
+              --out-dir results | tee results/backtest_${SYM}.txt
+          done
+
+      - name: Phase 3 — Calibrate, Analyze & Generate Plots (Python)
+        run: |
+          python3 scripts/analyze_backtest.py --symbols AAPL AMZN MSFT --data-dir data --results-dir results
+
+      - name: Upload Verified Benchmark & Backtest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-and-backtest-results
+          path: |
+            results/*.json
+            results/*.png
+            results/*.txt
+            results/*_episodes.csv

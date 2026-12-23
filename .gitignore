@@ -1,0 +1,32 @@
+# Build artifacts
+build/
+out/
+cmake-build-*/
+*.exe
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.pdb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Raw LOBSTER datasets (re-downloadable via scripts/download_lobster.py)
+data/*.csv
+data/*.zip
+
+# Large per-second backtest timeseries CSVs & local planning notes
+results/*_timeseries.csv
+info.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
