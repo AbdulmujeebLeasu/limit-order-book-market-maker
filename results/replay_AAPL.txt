@@ -1,0 +1,15 @@
+Loading LOBSTER messages from: data/AAPL_2012-06-21_34200000_57600000_message_10.csv
+Loading LOBSTER snapshots (10 levels) from: data/AAPL_2012-06-21_34200000_57600000_orderbook_10.csv
+
+=== LOBSTER Replay Verification Summary ===
+Total messages replayed  : 400391
+Snapshots verified       : 400390
+TOB price match          : 400390 (100.0000%)
+TOB exact (px+qty) match : 400390 (100.0000%)
+TOB mismatches           : 0
+Visible executions       : 23658
+Hidden executions        : 11332
+Pre-market adjustments   : 16983
+Peak active orders       : 76
+Book invariants valid    : YES
+Wall-clock time          : 130.22 ms (3.07 M msgs/sec)

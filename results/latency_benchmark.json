@@ -1,0 +1,29 @@
+{
+  "tsc_ghz": 2.60,
+  "benchmarks": [
+    {
+      "label": "Synthetic Mixed Workload (AddLimit/AddMarket/Cancel/Modify)",
+      "messages": 1000000,
+      "p50_ns": 30.05,
+      "p90_ns": 140.21,
+      "p99_ns": 280.42,
+      "p999_ns": 420.63,
+      "mean_rdtsc_ns": 54.63,
+      "mean_steady_ns": 45.93,
+      "throughput_mops": 21.77,
+      "peak_orders": 106311
+    },
+    {
+      "label": "LOBSTER Level 3 Replay (AAPL)",
+      "messages": 400390,
+      "p50_ns": 20.03,
+      "p90_ns": 30.05,
+      "p99_ns": 140.21,
+      "p999_ns": 240.36,
+      "mean_rdtsc_ns": 22.28,
+      "mean_steady_ns": 28.36,
+      "throughput_mops": 35.26,
+      "peak_orders": 2349
+    }
+  ]
+}

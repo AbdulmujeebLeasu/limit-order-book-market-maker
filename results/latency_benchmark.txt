@@ -1,0 +1,26 @@
+Calibrated TSC frequency : 2.5961 GHz
+RDTSCP timer overhead    : 20.0302 ns (52 cycles)
+
+=== Latency Benchmark: Synthetic Mixed Workload (AddLimit/AddMarket/Cancel/Modify) ===
+Messages measured        : 1000000
+Median (p50) latency     : 30.0 ns
+p90 latency              : 140.2 ns
+p99 latency              : 280.4 ns
+p99.9 latency            : 420.6 ns
+Mean (rdtsc) latency     : 54.6 ns
+Mean (steady_clock)      : 45.9 ns
+Sustained throughput     : 21.77 M msgs/sec
+Peak resting orders      : 106311
+
+=== Latency Benchmark: LOBSTER Level 3 Replay (AAPL) ===
+Messages measured        : 400390
+Median (p50) latency     : 20.0 ns
+p90 latency              : 30.0 ns
+p99 latency              : 140.2 ns
+p99.9 latency            : 240.4 ns
+Mean (rdtsc) latency     : 22.3 ns
+Mean (steady_clock)      : 28.4 ns
+Sustained throughput     : 35.26 M msgs/sec
+Peak resting orders      : 2349
+
+Saved benchmark JSON to: results/latency_benchmark.json

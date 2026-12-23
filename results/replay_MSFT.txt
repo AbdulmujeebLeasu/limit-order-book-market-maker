@@ -1,0 +1,15 @@
+Loading LOBSTER messages from: data/MSFT_2012-06-21_34200000_57600000_message_10.csv
+Loading LOBSTER snapshots (10 levels) from: data/MSFT_2012-06-21_34200000_57600000_orderbook_10.csv
+
+=== LOBSTER Replay Verification Summary ===
+Total messages replayed  : 668765
+Snapshots verified       : 668764
+TOB price match          : 668764 (100.0000%)
+TOB exact (px+qty) match : 668764 (100.0000%)
+TOB mismatches           : 0
+Visible executions       : 29798
+Hidden executions        : 3616
+Pre-market adjustments   : 4558
+Peak active orders       : 809
+Book invariants valid    : YES
+Wall-clock time          : 193.50 ms (3.46 M msgs/sec)

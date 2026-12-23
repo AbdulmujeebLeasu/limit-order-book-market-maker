@@ -1,0 +1,18 @@
+=== Calibrated Parameters (AMZN) ===
+Mean market spread      : $0.130862
+Volatility sigma        : $0.025128 / sqrt(sec)
+Arrival MLE  (A, kappa) : (0.383505, 19.222037)
+Arrival OLS  (A, kappa) : (0.552058, 26.708231)
+Risk aversion gamma     : 0.115142 (1/$)
+Horizon tau_max         : 900.000000 sec
+
+[Symmetric_Fixed_Spread] Net PnL: $268.96 | Gross PnL: $208.65 | Fees: $-60.31 | Sharpe(net): 1.58 | InvStd: 6.76 lots | TermInv: 2 lots | Fills: 745
+[Avellaneda_Stoikov] Net PnL: $-776.37 | Gross PnL: $-845.43 | Fees: $-69.06 | Sharpe(net): -31.09 | InvStd: 0.71 lots | TermInv: 5 lots | Fills: 764
+[Avellaneda_Stoikov_OBI] Net PnL: $-729.97 | Gross PnL: $-793.35 | Fees: $-63.38 | Sharpe(net): -27.00 | InvStd: 0.80 lots | TermInv: 2 lots | Fills: 646
+
+=== Multi-Episode (26 x 15m windows) Summary (AMZN) ===
+[Symmetric_Fixed_Spread] Mean Ep Net PnL: $-86.703 | Ep Ann Sharpe: -23.209 | Terminal Inv Std: 6.799 lots | Mean Intraday Inv Std: 2.799 lots
+[Avellaneda_Stoikov] Mean Ep Net PnL: $-49.525 | Ep Ann Sharpe: -27.246 | Terminal Inv Std: 2.714 lots | Mean Intraday Inv Std: 1.118 lots
+[Avellaneda_Stoikov_OBI] Mean Ep Net PnL: $-58.952 | Ep Ann Sharpe: -33.185 | Terminal Inv Std: 2.692 lots | Mean Intraday Inv Std: 1.076 lots
+
+Saved summary JSON to: results/AMZN_backtest_summary.json

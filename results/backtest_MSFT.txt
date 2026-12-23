@@ -1,0 +1,18 @@
+=== Calibrated Parameters (MSFT) ===
+Mean market spread      : $0.012320
+Volatility sigma        : $0.002995 / sqrt(sec)
+Arrival MLE  (A, kappa) : (1.273425, 194.054248)
+Arrival OLS  (A, kappa) : (1.452204, 84.886816)
+Risk aversion gamma     : 0.762933 (1/$)
+Horizon tau_max         : 900.000000 sec
+
+[Symmetric_Fixed_Spread] Net PnL: $-942.11 | Gross PnL: $-1505.25 | Fees: $-563.14 | Sharpe(net): -56.25 | InvStd: 5.58 lots | TermInv: -3 lots | Fills: 3514
+[Avellaneda_Stoikov] Net PnL: $-454.77 | Gross PnL: $-796.65 | Fees: $-341.88 | Sharpe(net): -115.46 | InvStd: 1.00 lots | TermInv: -2 lots | Fills: 2154
+[Avellaneda_Stoikov_OBI] Net PnL: $-371.84 | Gross PnL: $-655.31 | Fees: $-283.47 | Sharpe(net): -106.93 | InvStd: 0.87 lots | TermInv: -5 lots | Fills: 1834
+
+=== Multi-Episode (26 x 15m windows) Summary (MSFT) ===
+[Symmetric_Fixed_Spread] Mean Ep Net PnL: $-38.785 | Ep Ann Sharpe: -62.250 | Terminal Inv Std: 5.641 lots | Mean Intraday Inv Std: 4.132 lots
+[Avellaneda_Stoikov] Mean Ep Net PnL: $-26.379 | Ep Ann Sharpe: -68.821 | Terminal Inv Std: 5.230 lots | Mean Intraday Inv Std: 1.976 lots
+[Avellaneda_Stoikov_OBI] Mean Ep Net PnL: $-24.227 | Ep Ann Sharpe: -69.129 | Terminal Inv Std: 5.263 lots | Mean Intraday Inv Std: 1.758 lots
+
+Saved summary JSON to: results/MSFT_backtest_summary.json

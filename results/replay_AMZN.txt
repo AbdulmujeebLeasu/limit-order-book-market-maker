@@ -1,0 +1,15 @@
+Loading LOBSTER messages from: data/AMZN_2012-06-21_34200000_57600000_message_10.csv
+Loading LOBSTER snapshots (10 levels) from: data/AMZN_2012-06-21_34200000_57600000_orderbook_10.csv
+
+=== LOBSTER Replay Verification Summary ===
+Total messages replayed  : 269748
+Snapshots verified       : 269747
+TOB price match          : 269747 (100.0000%)
+TOB exact (px+qty) match : 269747 (100.0000%)
+TOB mismatches           : 0
+Visible executions       : 8974
+Hidden executions        : 2444
+Pre-market adjustments   : 12788
+Peak active orders       : 52
+Book invariants valid    : YES
+Wall-clock time          : 84.76 ms (3.18 M msgs/sec)

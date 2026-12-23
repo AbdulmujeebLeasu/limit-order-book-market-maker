@@ -1,0 +1,82 @@
+{
+  "symbols": {
+    "AAPL": {
+      "symbol": "AAPL",
+      "full_day_sharpe_baseline": 12.671257,
+      "full_day_sharpe_as_obi": -1.499006,
+      "full_day_sharpe_delta": -14.170263,
+      "episode_sharpe_baseline": -10.91907,
+      "episode_sharpe_as_obi": -13.761472,
+      "episode_sharpe_delta": -2.842402,
+      "terminal_inv_std_baseline_lots": 8.226505,
+      "terminal_inv_std_as_obi_lots": 4.598327,
+      "terminal_inv_std_reduction_pct": 44.10351662097087,
+      "intraday_inv_std_baseline_lots": 7.122157,
+      "intraday_inv_std_as_obi_lots": 0.823654,
+      "intraday_inv_std_reduction_pct": 88.43532935317208,
+      "python_calibration": {
+        "sigma_per_sqrt_sec": 0.035327238839297864,
+        "A_ols": 1.9827760214390338,
+        "kappa_ols": 32.759350127578465,
+        "r2_ols": 0.9626603409022343,
+        "A_mle": 1.4301532705801867,
+        "kappa_mle": 25.566126053873653,
+        "A_exp_mle": 1.0110295781450083,
+        "kappa_exp_mle": 19.379016304814982,
+        "num_executions": 23658
+      }
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "full_day_sharpe_baseline": 1.576005,
+      "full_day_sharpe_as_obi": -27.000687,
+      "full_day_sharpe_delta": -28.576691999999998,
+      "episode_sharpe_baseline": -23.208833,
+      "episode_sharpe_as_obi": -33.18526,
+      "episode_sharpe_delta": -9.976427000000001,
+      "terminal_inv_std_baseline_lots": 6.798642,
+      "terminal_inv_std_as_obi_lots": 2.691582,
+      "terminal_inv_std_reduction_pct": 60.410005409903924,
+      "intraday_inv_std_baseline_lots": 6.759203,
+      "intraday_inv_std_as_obi_lots": 0.79621,
+      "intraday_inv_std_reduction_pct": 88.22035674916111,
+      "python_calibration": {
+        "sigma_per_sqrt_sec": 0.019899234383254832,
+        "A_ols": 0.7314656529603807,
+        "kappa_ols": 31.4762584835849,
+        "r2_ols": 0.9556328145816185,
+        "A_mle": 0.5208552678695205,
+        "kappa_mle": 24.334134869523858,
+        "A_exp_mle": 0.38350522571115214,
+        "kappa_exp_mle": 19.222036584843487,
+        "num_executions": 8974
+      }
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "full_day_sharpe_baseline": -56.254143,
+      "full_day_sharpe_as_obi": -106.927352,
+      "full_day_sharpe_delta": -50.673209,
+      "episode_sharpe_baseline": -62.250209,
+      "episode_sharpe_as_obi": -69.12935,
+      "episode_sharpe_delta": -6.879141000000004,
+      "terminal_inv_std_baseline_lots": 5.640513,
+      "terminal_inv_std_as_obi_lots": 5.262933,
+      "terminal_inv_std_reduction_pct": 6.694071975368199,
+      "intraday_inv_std_baseline_lots": 5.575277,
+      "intraday_inv_std_as_obi_lots": 0.869052,
+      "intraday_inv_std_reduction_pct": 84.41239780552607,
+      "python_calibration": {
+        "sigma_per_sqrt_sec": 0.0026143247293197755,
+        "A_ols": 37.505974535447834,
+        "kappa_ols": 683.6460653347559,
+        "r2_ols": 0.9996776237556966,
+        "A_mle": 42.67002949649227,
+        "kappa_mle": 702.3941478096758,
+        "A_exp_mle": 1.2734245826762511,
+        "kappa_exp_mle": 194.05424766370305,
+        "num_executions": 29798
+      }
+    }
+  }
+}

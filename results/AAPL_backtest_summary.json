@@ -1,0 +1,100 @@
+{
+  "symbol": "AAPL",
+  "messages": 400391,
+  "calibration": {
+    "sigma_per_sqrt_sec": 0.041048,
+    "arrival_A_mle": 1.011030,
+    "arrival_kappa_mle": 19.379016,
+    "arrival_A_ols": 1.506368,
+    "arrival_kappa_ols": 27.950123,
+    "mean_market_spread": 0.153489,
+    "gamma": 0.050607,
+    "horizon_sec": 900.000000,
+    "fixed_spread_dollars": 0.141442,
+    "maker_fee_per_share": -0.002000,
+    "taker_fee_per_share": 0.003000
+  },
+  "full_day": [
+    {
+      "strategy": "Symmetric_Fixed_Spread",
+      "gross_pnl": 3180.140000,
+      "net_pnl": 3374.614000,
+      "total_fees": -194.474000,
+      "annualized_sharpe_net": 12.671257,
+      "annualized_sharpe_gross": 11.952415,
+      "max_drawdown_net": 3419.986000,
+      "inventory_std_lots": 7.122157,
+      "terminal_inventory_lots": 10,
+      "max_abs_inventory_lots": 10,
+      "mean_quoted_spread": 0.177258,
+      "bid_fills": 993,
+      "ask_fills": 1104,
+      "total_shares_traded": 98830,
+      "turnover_dollars": 57744706.640000
+    },
+    {
+      "strategy": "Avellaneda_Stoikov",
+      "gross_pnl": -148.220000,
+      "net_pnl": 77.555000,
+      "total_fees": -225.775000,
+      "annualized_sharpe_net": 1.852251,
+      "annualized_sharpe_gross": -3.535521,
+      "max_drawdown_net": 787.017000,
+      "inventory_std_lots": 0.732107,
+      "terminal_inventory_lots": 0,
+      "max_abs_inventory_lots": 4,
+      "mean_quoted_spread": 0.213299,
+      "bid_fills": 1067,
+      "ask_fills": 1151,
+      "total_shares_traded": 112889,
+      "turnover_dollars": 65852112.490000
+    },
+    {
+      "strategy": "Avellaneda_Stoikov_OBI",
+      "gross_pnl": -300.100000,
+      "net_pnl": -69.700000,
+      "total_fees": -230.400000,
+      "annualized_sharpe_net": -1.499006,
+      "annualized_sharpe_gross": -6.569495,
+      "max_drawdown_net": 621.208000,
+      "inventory_std_lots": 0.823654,
+      "terminal_inventory_lots": 0,
+      "max_abs_inventory_lots": 4,
+      "mean_quoted_spread": 0.222168,
+      "bid_fills": 1038,
+      "ask_fills": 1158,
+      "total_shares_traded": 115236,
+      "turnover_dollars": 67229356.960000
+    }
+  ],
+  "multi_episode": {
+    "num_episodes": 26,
+    "episode_sec": 900.000000,
+    "strategies": [
+      {
+        "strategy": "Symmetric_Fixed_Spread",
+        "mean_episode_net_pnl": -80.407654,
+        "std_episode_net_pnl": 596.071957,
+        "annualized_episode_sharpe": -10.919070,
+        "terminal_inventory_std_lots": 8.226505,
+        "mean_intraday_inventory_std_lots": 2.927247
+      },
+      {
+        "strategy": "Avellaneda_Stoikov",
+        "mean_episode_net_pnl": -19.343500,
+        "std_episode_net_pnl": 144.753502,
+        "annualized_episode_sharpe": -10.816654,
+        "terminal_inventory_std_lots": 4.221556,
+        "mean_intraday_inventory_std_lots": 1.299500
+      },
+      {
+        "strategy": "Avellaneda_Stoikov_OBI",
+        "mean_episode_net_pnl": -29.776808,
+        "std_episode_net_pnl": 175.145990,
+        "annualized_episode_sharpe": -13.761472,
+        "terminal_inventory_std_lots": 4.598327,
+        "mean_intraday_inventory_std_lots": 1.410370
+      }
+    ]
+  }
+}
