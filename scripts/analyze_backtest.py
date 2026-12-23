@@ -89,9 +89,17 @@ def calibrate_arrival_python(
     dists = dists[(dists > 0.0) & (dists < 5.0)]
     dists.sort()
 
-    d_max = float(np.quantile(dists, 0.95))
-    deltas = np.linspace(0.0, d_max, 18)
-    surv_counts = np.array([np.sum(dists >= d) for d in deltas], dtype=float)
+    # Evaluate survival arrival rate at unique observed discrete fill distances
+    # (avoids empty sub-half-tick gaps on large-tick stocks like MSFT).
+    uniq_d = np.unique(np.round(dists, 4))
+    d_cap = float(np.quantile(dists, 0.99))
+    cand = uniq_d[uniq_d <= max(d_cap, float(uniq_d[min(len(uniq_d) - 1, 4)]))]
+    if len(cand) > 20:
+        idx_sub = np.linspace(0, len(cand) - 1, 18, dtype=int)
+        deltas = cand[idx_sub]
+    else:
+        deltas = cand
+    surv_counts = np.array([np.sum(dists >= d - 1e-9) for d in deltas], dtype=float)
     valid = surv_counts >= 5
     deltas = deltas[valid]
     surv_rates = surv_counts[valid] / duration
@@ -291,11 +299,19 @@ def plot_episode_comparison(
     for bar in b1:
         h = bar.get_height()
         ax2.annotate(f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h),
+                     xytext=(0, 3 if h >= 0 else -10), textcoords="offset points",
                      ha="center", va="bottom" if h >= 0 else "top", fontsize=8.5, color="#1e3a8a")
     for bar in b2:
         h = bar.get_height()
         ax2_r.annotate(f"{h:.2f}", (bar.get_x() + bar.get_width() / 2, h),
+                       xytext=(0, 3), textcoords="offset points",
                        ha="center", va="bottom", fontsize=8.5, color="#991b1b")
+
+    lo, hi = ax2.get_ylim()
+    span = max(hi - lo, 1.0)
+    ax2.set_ylim(lo - 0.14 * span, hi + 0.14 * span)
+    _, hi_r = ax2_r.get_ylim()
+    ax2_r.set_ylim(0.0, hi_r * 1.18)
 
     lines1, labels1 = ax2.get_legend_handles_labels()
     lines2, labels2 = ax2_r.get_legend_handles_labels()

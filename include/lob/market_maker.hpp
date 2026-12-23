@@ -150,8 +150,7 @@ public:
     [[nodiscard]] const MarketMakerConfig& config() const noexcept { return config_; }
 
 private:
-    [[nodiscard]] PriceTicks floor_to_tick(double price_dollars) const noexcept;
-    [[nodiscard]] PriceTicks ceil_to_tick(double price_dollars) const noexcept;
+    [[nodiscard]] PriceTicks round_to_tick(double price_dollars) const noexcept;
 
     MarketMakerConfig config_;
 };

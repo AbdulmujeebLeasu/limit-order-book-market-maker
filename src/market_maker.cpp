@@ -53,16 +53,10 @@ double AvellanedaStoikovMaker::optimal_spread(double gamma,
     return g * sigma * sigma * tau + (2.0 / g) * std::log(1.0 + g / k);
 }
 
-PriceTicks AvellanedaStoikovMaker::floor_to_tick(double price_dollars) const noexcept {
+PriceTicks AvellanedaStoikovMaker::round_to_tick(double price_dollars) const noexcept {
     const double raw_ticks = price_dollars * config_.price_scale;
     const double step = static_cast<double>(config_.tick_size_ticks);
-    return static_cast<PriceTicks>(std::floor(raw_ticks / step + 1e-9)) * config_.tick_size_ticks;
-}
-
-PriceTicks AvellanedaStoikovMaker::ceil_to_tick(double price_dollars) const noexcept {
-    const double raw_ticks = price_dollars * config_.price_scale;
-    const double step = static_cast<double>(config_.tick_size_ticks);
-    return static_cast<PriceTicks>(std::ceil(raw_ticks / step - 1e-9)) * config_.tick_size_ticks;
+    return static_cast<PriceTicks>(std::llround(raw_ticks / step)) * config_.tick_size_ticks;
 }
 
 QuoteDecision AvellanedaStoikovMaker::compute_quotes(const OrderBook& book,
@@ -115,8 +109,8 @@ QuoteDecision AvellanedaStoikovMaker::compute_quotes(const OrderBook& book,
     qd.optimal_spread = spread;
 
     const double half_spread = 0.5 * spread;
-    PriceTicks bid_t = floor_to_tick(res_price - half_spread);
-    PriceTicks ask_t = ceil_to_tick(res_price + half_spread);
+    PriceTicks bid_t = round_to_tick(res_price - half_spread);
+    PriceTicks ask_t = round_to_tick(res_price + half_spread);
 
     // Realistic passive maker discipline: join or rest behind the live market touch
     // (prevents unmodeled inside-spread penny-jumping in historical Level 3 replay).
